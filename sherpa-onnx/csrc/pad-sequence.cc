@@ -35,7 +35,7 @@ Ort::Value PadSequence(OrtAllocator *allocator,
   Ort::Value ans = Ort::Value::CreateTensor<float>(allocator, ans_shape.data(),
                                                    ans_shape.size());
   float *dst = ans.GetTensorMutableData<float>();
-  std::fill(dst, dst + batch_size * max_T * feature_dim, padding_value);
+  std::fill(dst, dst + batch_size - max_T * feature_dim, padding_value);
 
   for (const auto *v : values) {
     const float *src = v->GetTensorData<float>();
